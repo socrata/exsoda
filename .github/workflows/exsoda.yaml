@@ -1,0 +1,45 @@
+name: "exsoda"
+
+on:
+  push:
+    branches:
+      - "main"
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: 'Disable side-effects'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - true
+          - false
+      test-mode:
+        description: 'Test a release build'
+        required: true
+        default: 'true'
+        type: choice
+        options:
+          - true
+          - false
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  queue: max
+
+permissions:
+  id-token: write
+  contents: write
+
+jobs:
+  build:
+    uses: socrata/release/.github/workflows/build.yaml@build/v4
+    with:
+      bake-file-path: "docker-bake.hcl"
+      dry-run: ${{ inputs.dry-run }}
+      project-name: "exsoda"
+      project-type: "library"
+      team-name: "platform_data_services"
+      test-mode: ${{ inputs.test-mode }}
+      version-file-path: "version.sbt"
