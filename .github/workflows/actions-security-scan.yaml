@@ -1,0 +1,12 @@
+name: Actions Security Scan
+
+on:
+  pull_request:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  scan:
+    uses: socrata/release/.github/workflows/actions-security-scan.yaml@actions-security-scan/v1
